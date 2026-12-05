@@ -1,8 +1,8 @@
-@extends('layouts.app')
+@extends("layouts.app")
 
-@section('title', 'Home - TokAPedia')
+@section("title", "Home - TokAPedia")
 
-@section('content')
+@section("content")
     <!-- The only way to do great work is to love what you do. - Steve Jobs -->
     <h1>Products</h1>
 
@@ -10,8 +10,8 @@
         <p class="muted">Last searched: <strong>{{ $lastSearch }}</strong></p>
     @endif
 
-    <form class="search-form" method="GET" action="{{ route('search') }}">
-        <input type="text" name="q" value="{{ old('q') }}" placeholder="Search product name...">
+    <form class="search-form" method="GET" action="{{ route("search") }}">
+        <input type="text" name="q" value="{{ old("q") }}" placeholder="Search product name...">
         <button type="submit" class="btn">Search</button>
     </form>
 
@@ -20,7 +20,7 @@
     @else
         <div class="grid">
             @foreach ($products as $product)
-                @include('products.card')
+                @include("products.card")
             @endforeach
         </div>
 

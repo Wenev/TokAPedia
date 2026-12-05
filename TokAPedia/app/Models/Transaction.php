@@ -11,7 +11,7 @@ class Transaction extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'shipping_address', 'total_price'];
+    protected $fillable = ["user_id", "shipping_address", "total_price"];
 
     public function user(): BelongsTo
     {

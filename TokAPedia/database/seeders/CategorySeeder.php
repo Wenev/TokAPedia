@@ -12,10 +12,10 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
-        $names = ['Electronics', 'Fashion', 'Home and Living', 'Books', 'Sports', 'Beauty', 'Music', 'Food and Drink'];
+        $names = ["Electronics", "Fashion", "Home and Living", "Books", "Sports", "Beauty", "Music", "Food and Drink"];
 
         foreach ($names as $name) {
-            Category::create(['name' => $name]);
+            Category::create(["name" => $name]);
         }
     }
 }

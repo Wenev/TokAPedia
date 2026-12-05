@@ -16,7 +16,7 @@ class EnsureUserHasRole
     public function handle(Request $request, Closure $next, string $role): Response
     {
         if ($request->user()->role !== $role) {
-            return redirect()->route('home')->with('error', 'You are not allowed to open that page.');
+            return redirect()->route("home")->with("error", "You are not allowed to open that page.");
         }
 
         return $next($request);

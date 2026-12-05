@@ -10,7 +10,7 @@ class TransactionDetail extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['transaction_id', 'product_id', 'product_name', 'quantity', 'price'];
+    protected $fillable = ["transaction_id", "product_id", "product_name", "quantity", "price"];
 
     public function product(): BelongsTo
     {

@@ -14,9 +14,9 @@ class CategoryController extends Controller
      */
     public function index(): View
     {
-        $categories = Category::orderBy('name')->get();
+        $categories = Category::orderBy("name")->get();
 
-        return view('categories.index', ['categories' => $categories]);
+        return view("categories.index", ["categories" => $categories]);
     }
 
     /**
@@ -32,21 +32,21 @@ class CategoryController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $name = trim((string) $request->input('name'));
+        $name = trim((string) $request->input("name"));
 
-        if ($name === '') {
-            return back()->withErrors(['name' => 'The category name is required.'])->withInput();
+        if ($name === "") {
+            return back()->withErrors(["name" => "The category name is required."])->withInput();
         }
         if (strlen($name) > 255) {
-            return back()->withErrors(['name' => 'The category name must not exceed 255 characters.'])->withInput();
+            return back()->withErrors(["name" => "The category name must not exceed 255 characters."])->withInput();
         }
-        if (Category::where('name', $name)->exists()) {
-            return back()->withErrors(['name' => 'The category name has already been taken.'])->withInput();
+        if (Category::where("name", $name)->exists()) {
+            return back()->withErrors(["name" => "The category name has already been taken."])->withInput();
         }
 
-        Category::create(['name' => $name]);
+        Category::create(["name" => $name]);
 
-        return redirect()->route('admin.categories.index')->with('success', 'Category created.');
+        return redirect()->route("admin.categories.index")->with("success", "Category created.");
     }
 
     /**
@@ -70,21 +70,21 @@ class CategoryController extends Controller
      */
     public function update(Request $request, Category $category): RedirectResponse
     {
-        $name = trim((string) $request->input('name'));
+        $name = trim((string) $request->input("name"));
 
-        if ($name === '') {
-            return back()->withErrors(['name_'.$category->id => 'The category name is required.'])->withInput();
+        if ($name === "") {
+            return back()->withErrors(["name_{$category->id}" => "The category name is required."])->withInput();
         }
         if (strlen($name) > 255) {
-            return back()->withErrors(['name_'.$category->id => 'The category name must not exceed 255 characters.'])->withInput();
+            return back()->withErrors(["name_{$category->id}" => "The category name must not exceed 255 characters."])->withInput();
         }
-        if (Category::where('name', $name)->where('id', '!=', $category->id)->exists()) {
-            return back()->withErrors(['name_'.$category->id => 'The category name has already been taken.'])->withInput();
+        if (Category::where("name", $name)->where("id", "!=", $category->id)->exists()) {
+            return back()->withErrors(["name_{$category->id}" => "The category name has already been taken."])->withInput();
         }
 
-        $category->update(['name' => $name]);
+        $category->update(["name" => $name]);
 
-        return redirect()->route('admin.categories.index')->with('success', 'Category updated.');
+        return redirect()->route("admin.categories.index")->with("success", "Category updated.");
     }
 
     /**

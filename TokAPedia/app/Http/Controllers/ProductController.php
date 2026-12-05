@@ -16,9 +16,9 @@ class ProductController extends Controller
      */
     public function index(): View
     {
-        $products = Product::with('category')->orderBy('id', 'desc')->paginate(10);
+        $products = Product::with("category")->orderBy("id", "desc")->paginate(10);
 
-        return view('products.index', ['products' => $products]);
+        return view("products.index", ["products" => $products]);
     }
 
     /**
@@ -26,7 +26,7 @@ class ProductController extends Controller
      */
     public function create(): View
     {
-        return view('products.create', ['categories' => Category::orderBy('name')->get()]);
+        return view("products.create", ["categories" => Category::orderBy("name")->get()]);
     }
 
     /**
@@ -40,18 +40,18 @@ class ProductController extends Controller
             return back()->withErrors($errors)->withInput();
         }
 
-        $path = 'storage/'.$request->file('image')->store('products', 'public');
+        $path = "storage/".$request->file("image")->store("products", "public");
 
         Product::create([
-            'category_id' => $request->input('category_id'),
-            'name' => trim($request->input('name')),
-            'description' => trim($request->input('description')),
-            'price' => (int) $request->input('price'),
-            'stock' => (int) $request->input('stock'),
-            'image' => $path,
+            "category_id" => $request->input("category_id"),
+            "name" => trim($request->input("name")),
+            "description" => trim($request->input("description")),
+            "price" => (int) $request->input("price"),
+            "stock" => (int) $request->input("stock"),
+            "image" => $path,
         ]);
 
-        return redirect()->route('admin.products.index')->with('success', 'Product created.');
+        return redirect()->route("admin.products.index")->with("success", "Product created.");
     }
 
     /**
@@ -59,7 +59,7 @@ class ProductController extends Controller
      */
     public function show(Product $product): View
     {
-        return view('products.show', ['product' => $product->load('category')]);
+        return view("products.show", ["product" => $product->load("category")]);
     }
 
     /**
@@ -67,9 +67,9 @@ class ProductController extends Controller
      */
     public function edit(Product $product): View
     {
-        return view('products.edit', [
-            'product' => $product,
-            'categories' => Category::orderBy('name')->get(),
+        return view("products.edit", [
+            "product" => $product,
+            "categories" => Category::orderBy("name")->get(),
         ]);
     }
 
@@ -85,21 +85,21 @@ class ProductController extends Controller
         }
 
         $data = [
-            'category_id' => $request->input('category_id'),
-            'name' => trim($request->input('name')),
-            'description' => trim($request->input('description')),
-            'price' => (int) $request->input('price'),
-            'stock' => (int) $request->input('stock'),
+            "category_id" => $request->input("category_id"),
+            "name" => trim($request->input("name")),
+            "description" => trim($request->input("description")),
+            "price" => (int) $request->input("price"),
+            "stock" => (int) $request->input("stock"),
         ];
 
-        if ($request->hasFile('image')) {
+        if ($request->hasFile("image")) {
             $this->deleteImage($product);
-            $data['image'] = 'storage/'.$request->file('image')->store('products', 'public');
+            $data["image"] = "storage/".$request->file("image")->store("products", "public");
         }
 
         $product->update($data);
 
-        return redirect()->route('admin.products.index')->with('success', 'Product updated.');
+        return redirect()->route("admin.products.index")->with("success", "Product updated.");
     }
 
     /**
@@ -110,54 +110,54 @@ class ProductController extends Controller
         $this->deleteImage($product);
         $product->delete();
 
-        return redirect()->route('admin.products.index')->with('success', 'Product deleted.');
+        return redirect()->route("admin.products.index")->with("success", "Product deleted.");
     }
 
     private function checkInput(Request $request, bool $imageRequired): array
     {
         $errors = [];
-        $name = trim((string) $request->input('name'));
-        $description = trim((string) $request->input('description'));
-        $price = $request->input('price');
-        $stock = $request->input('stock');
+        $name = trim((string) $request->input("name"));
+        $description = trim((string) $request->input("description"));
+        $price = $request->input("price");
+        $stock = $request->input("stock");
 
-        if ($name === '') {
-            $errors['name'] = 'The name is required.';
+        if ($name === "") {
+            $errors["name"] = "The name is required.";
         } elseif (strlen($name) > 255) {
-            $errors['name'] = 'The name must not exceed 255 characters.';
+            $errors["name"] = "The name must not exceed 255 characters.";
         }
 
-        if ($description === '') {
-            $errors['description'] = 'The description is required.';
+        if ($description === "") {
+            $errors["description"] = "The description is required.";
         }
 
-        if ($price === null || $price === '') {
-            $errors['price'] = 'The price is required.';
+        if ($price === null || $price === "") {
+            $errors["price"] = "The price is required.";
         } elseif (! ctype_digit((string) $price) || (int) $price < 1) {
-            $errors['price'] = 'The price must be a whole number of at least 1.';
+            $errors["price"] = "The price must be a whole number of at least 1.";
         }
 
-        if ($stock === null || $stock === '') {
-            $errors['stock'] = 'The stock is required.';
+        if ($stock === null || $stock === "") {
+            $errors["stock"] = "The stock is required.";
         } elseif (! ctype_digit((string) $stock)) {
-            $errors['stock'] = 'The stock must be a whole number of 0 or more.';
+            $errors["stock"] = "The stock must be a whole number of 0 or more.";
         }
 
-        if (! Category::where('id', $request->input('category_id'))->exists()) {
-            $errors['category_id'] = 'Please choose a category.';
+        if (! Category::where("id", $request->input("category_id"))->exists()) {
+            $errors["category_id"] = "Please choose a category.";
         }
 
-        if ($request->hasFile('image')) {
-            $image = $request->file('image');
+        if ($request->hasFile("image")) {
+            $image = $request->file("image");
             $extension = strtolower($image->getClientOriginalExtension());
 
-            if (! $image->isValid() || ! in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'])) {
-                $errors['image'] = 'The image must be a jpg, png, gif, webp or svg file.';
+            if (! $image->isValid() || ! in_array($extension, ["jpg", "jpeg", "png", "gif", "webp", "svg"])) {
+                $errors["image"] = "The image must be a jpg, png, gif, webp or svg file.";
             } elseif ($image->getSize() > 2097152) {
-                $errors['image'] = 'The image must not be larger than 2 MB.';
+                $errors["image"] = "The image must not be larger than 2 MB.";
             }
         } elseif ($imageRequired) {
-            $errors['image'] = 'The image is required.';
+            $errors["image"] = "The image is required.";
         }
 
         return $errors;
@@ -165,8 +165,8 @@ class ProductController extends Controller
 
     private function deleteImage(Product $product): void
     {
-        if (str_starts_with($product->image, 'storage/')) {
-            Storage::disk('public')->delete(substr($product->image, 8));
+        if (str_starts_with($product->image, "storage/")) {
+            Storage::disk("public")->delete(substr($product->image, 8));
         }
     }
 }

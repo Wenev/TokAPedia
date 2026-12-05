@@ -11,57 +11,57 @@ class ProfileController extends Controller
 {
     public function edit(Request $request): View
     {
-        return view('profile.edit', ['user' => $request->user()]);
+        return view("profile.edit", ["user" => $request->user()]);
     }
 
     public function update(Request $request): RedirectResponse
     {
         $user = $request->user();
-        $username = trim((string) $request->input('username'));
-        $name = trim((string) $request->input('name'));
-        $email = trim((string) $request->input('email'));
-        $address = trim((string) $request->input('address'));
-        $password = (string) $request->input('password');
+        $username = trim((string) $request->input("username"));
+        $name = trim((string) $request->input("name"));
+        $email = trim((string) $request->input("email"));
+        $address = trim((string) $request->input("address"));
+        $password = (string) $request->input("password");
         $errors = [];
 
-        if ($username === '') {
-            $errors['username'] = 'The username is required.';
-        } elseif (User::where('username', $username)->where('id', '!=', $user->id)->exists()) {
-            $errors['username'] = 'The username has already been taken.';
+        if ($username === "") {
+            $errors["username"] = "The username is required.";
+        } elseif (User::where("username", $username)->where("id", "!=", $user->id)->exists()) {
+            $errors["username"] = "The username has already been taken.";
         }
 
-        if ($name === '') {
-            $errors['name'] = 'The full name is required.';
+        if ($name === "") {
+            $errors["name"] = "The full name is required.";
         }
 
-        if ($email === '') {
-            $errors['email'] = 'The email is required.';
+        if ($email === "") {
+            $errors["email"] = "The email is required.";
         } elseif (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $errors['email'] = 'The email must be a valid email address.';
-        } elseif (User::where('email', $email)->where('id', '!=', $user->id)->exists()) {
-            $errors['email'] = 'The email has already been taken.';
+            $errors["email"] = "The email must be a valid email address.";
+        } elseif (User::where("email", $email)->where("id", "!=", $user->id)->exists()) {
+            $errors["email"] = "The email has already been taken.";
         }
 
-        if ($address === '') {
-            $errors['address'] = 'The address is required.';
+        if ($address === "") {
+            $errors["address"] = "The address is required.";
         }
 
-        if ($password !== '' && strlen($password) < 8) {
-            $errors['password'] = 'The password must be at least 8 characters.';
+        if ($password !== "" && strlen($password) < 8) {
+            $errors["password"] = "The password must be at least 8 characters.";
         }
 
         if (count($errors) > 0) {
-            return back()->withErrors($errors)->withInput($request->except('password'));
+            return back()->withErrors($errors)->withInput($request->except("password"));
         }
 
-        $data = ['username' => $username, 'name' => $name, 'email' => $email, 'address' => $address];
+        $data = ["username" => $username, "name" => $name, "email" => $email, "address" => $address];
 
-        if ($password !== '') {
-            $data['password'] = $password;
+        if ($password !== "") {
+            $data["password"] = $password;
         }
 
         $user->update($data);
 
-        return redirect()->route('profile.edit')->with('success', 'Profile updated.');
+        return redirect()->route("profile.edit")->with("success", "Profile updated.");
     }
 }

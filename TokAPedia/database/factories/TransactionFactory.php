@@ -19,9 +19,9 @@ class TransactionFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => User::factory(),
-            'shipping_address' => fake()->address(),
-            'total_price' => fake()->numberBetween(10, 500) * 1000,
+            "user_id" => User::factory(),
+            "shipping_address" => fake()->address(),
+            "total_price" => fake()->numberBetween(10, 500) * 1000,
         ];
     }
 }

@@ -14,24 +14,24 @@ class SearchController extends Controller
      */
     public function __invoke(Request $request): View|RedirectResponse
     {
-        if (! $request->has('q')) {
-            return view('search', ['products' => null, 'q' => '']);
+        if (! $request->has("q")) {
+            return view("search", ["products" => null, "q" => ""]);
         }
 
-        $q = trim((string) $request->query('q'));
+        $q = trim((string) $request->query("q"));
 
-        if ($q === '') {
-            return back()->withErrors(['q' => 'Please enter a product name to search.']);
+        if ($q === "") {
+            return back()->withErrors(["q" => "Please enter a product name to search."]);
         }
 
-        $request->session()->put('last_search', $q);
+        $request->session()->put("last_search", $q);
 
-        $products = Product::with('category')
-            ->where('name', 'like', '%'.$q.'%')
-            ->orderBy('name')
+        $products = Product::with("category")
+            ->where("name", "like", "%{$q}%")
+            ->orderBy("name")
             ->paginate(12)
             ->withQueryString();
 
-        return view('search', ['products' => $products, 'q' => $q]);
+        return view("search", ["products" => $products, "q" => $q]);
     }
 }

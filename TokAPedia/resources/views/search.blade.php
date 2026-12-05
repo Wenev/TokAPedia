@@ -1,17 +1,17 @@
-@extends('layouts.app')
+@extends("layouts.app")
 
-@section('title', 'Search')
+@section("title", "Search")
 
-@section('content')
+@section("content")
 <div>
     <!-- The whole future lies in uncertainty: live immediately. - Seneca -->
     <h1>Search</h1>
 
-    <form class="search-form" method="GET" action="{{ route('search') }}">
+    <form class="search-form" method="GET" action="{{ route("search") }}">
         <input type="text" name="q" value="{{ $q }}" placeholder="Search product name...">
         <button type="submit" class="btn">Search</button>
     </form>
-    @error('q')
+    @error("q")
         <p class="field-error">{{ $message }}</p>
     @enderror
 
@@ -21,7 +21,7 @@
         @else
             <div class="grid">
                 @foreach ($products as $product)
-                    @include('products.card')
+                    @include("products.card")
                 @endforeach
             </div>
 

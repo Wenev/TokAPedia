@@ -13,15 +13,15 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::factory()->admin()->create([
-            'name' => 'Admin TokAPedia',
-            'username' => 'admin',
-            'email' => 'admin@tokapedia.test',
+            "name" => "Admin TokAPedia",
+            "username" => "admin",
+            "email" => "admin@tokapedia.test",
         ]);
 
         User::factory()->create([
-            'name' => 'Member TokAPedia',
-            'username' => 'member',
-            'email' => 'member@tokapedia.test',
+            "name" => "Member TokAPedia",
+            "username" => "member",
+            "email" => "member@tokapedia.test",
         ]);
     }
 }

@@ -13,11 +13,11 @@ class HomeController extends Controller
      */
     public function __invoke(Request $request): View
     {
-        $products = Product::with('category')->orderBy('id', 'desc')->paginate(12);
+        $products = Product::with("category")->orderBy("id", "desc")->paginate(12);
 
-        return view('home', [
-            'products' => $products,
-            'lastSearch' => $request->session()->get('last_search'),
+        return view("home", [
+            "products" => $products,
+            "lastSearch" => $request->session()->get("last_search"),
         ]);
     }
 }

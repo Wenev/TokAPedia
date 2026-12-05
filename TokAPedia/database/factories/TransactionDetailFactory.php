@@ -22,11 +22,11 @@ class TransactionDetailFactory extends Factory
         $product = Product::factory()->create();
 
         return [
-            'transaction_id' => Transaction::factory(),
-            'product_id' => $product->id,
-            'product_name' => $product->name,
-            'price' => $product->price,
-            'quantity' => fake()->numberBetween(1, 3),
+            "transaction_id" => Transaction::factory(),
+            "product_id" => $product->id,
+            "product_name" => $product->name,
+            "price" => $product->price,
+            "quantity" => fake()->numberBetween(1, 3),
         ];
     }
 }

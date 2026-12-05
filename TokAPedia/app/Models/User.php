@@ -18,12 +18,12 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
-        'username',
-        'email',
-        'address',
-        'role',
-        'password',
+        "name",
+        "username",
+        "email",
+        "address",
+        "role",
+        "password",
     ];
 
     /**
@@ -32,8 +32,8 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $hidden = [
-        'password',
-        'remember_token',
+        "password",
+        "remember_token",
     ];
 
     public function carts(): HasMany
@@ -48,12 +48,12 @@ class User extends Authenticatable
 
     public function isAdmin(): bool
     {
-        return $this->role === 'admin';
+        return $this->role === "admin";
     }
 
     public function isMember(): bool
     {
-        return $this->role === 'member';
+        return $this->role === "member";
     }
 
     /**
@@ -64,8 +64,8 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            "email_verified_at" => "datetime",
+            "password" => "hashed",
         ];
     }
 }

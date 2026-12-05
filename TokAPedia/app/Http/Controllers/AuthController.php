@@ -12,99 +12,99 @@ class AuthController extends Controller
 {
     public function showLogin(): View
     {
-        return view('auth.login');
+        return view("auth.login");
     }
 
     public function login(Request $request): RedirectResponse
     {
-        $login = trim((string) $request->input('login'));
-        $password = (string) $request->input('password');
+        $login = trim((string) $request->input("login"));
+        $password = (string) $request->input("password");
 
-        if ($login === '') {
-            return back()->withErrors(['login' => 'The email or username field is required.'])->onlyInput('login');
+        if ($login === "") {
+            return back()->withErrors(["login" => "The email or username field is required."])->onlyInput("login");
         }
 
-        if ($password === '') {
-            return back()->withErrors(['password' => 'The password field is required.'])->onlyInput('login');
+        if ($password === "") {
+            return back()->withErrors(["password" => "The password field is required."])->onlyInput("login");
         }
 
-        $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+        $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? "email" : "username";
 
-        if (Auth::attempt([$field => $login, 'password' => $password])) {
+        if (Auth::attempt([$field => $login, "password" => $password])) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('home'));
+            return redirect()->intended(route("home"));
         }
 
-        return back()->withErrors(['login' => 'The provided credentials do not match our records.'])->onlyInput('login');
+        return back()->withErrors(["login" => "The provided credentials do not match our records."])->onlyInput("login");
     }
 
     public function showRegister(): View
     {
-        return view('auth.register');
+        return view("auth.register");
     }
 
     public function register(Request $request): RedirectResponse
     {
-        $username = trim((string) $request->input('username'));
-        $name = trim((string) $request->input('name'));
-        $email = trim((string) $request->input('email'));
-        $address = trim((string) $request->input('address'));
-        $password = (string) $request->input('password');
+        $username = trim((string) $request->input("username"));
+        $name = trim((string) $request->input("name"));
+        $email = trim((string) $request->input("email"));
+        $address = trim((string) $request->input("address"));
+        $password = (string) $request->input("password");
 
         $errors = [];
 
-        if ($username === '') {
-            $errors['username'] = 'The username field is required.';
+        if ($username === "") {
+            $errors["username"] = "The username field is required.";
         } elseif (strlen($username) > 255) {
-            $errors['username'] = 'The username must not exceed 255 characters.';
-        } elseif (User::where('username', $username)->exists()) {
-            $errors['username'] = 'The username has already been taken.';
+            $errors["username"] = "The username must not exceed 255 characters.";
+        } elseif (User::where("username", $username)->exists()) {
+            $errors["username"] = "The username has already been taken.";
         }
 
-        if ($name === '') {
-            $errors['name'] = 'The full name field is required.';
+        if ($name === "") {
+            $errors["name"] = "The full name field is required.";
         } elseif (strlen($name) > 255) {
-            $errors['name'] = 'The full name must not exceed 255 characters.';
+            $errors["name"] = "The full name must not exceed 255 characters.";
         }
 
-        if ($email === '') {
-            $errors['email'] = 'The email field is required.';
+        if ($email === "") {
+            $errors["email"] = "The email field is required.";
         } elseif (strlen($email) > 255) {
-            $errors['email'] = 'The email must not exceed 255 characters.';
+            $errors["email"] = "The email must not exceed 255 characters.";
         } elseif (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $errors['email'] = 'The email must be a valid email address.';
-        } elseif (User::where('email', $email)->exists()) {
-            $errors['email'] = 'The email has already been taken.';
+            $errors["email"] = "The email must be a valid email address.";
+        } elseif (User::where("email", $email)->exists()) {
+            $errors["email"] = "The email has already been taken.";
         }
 
-        if ($address === '') {
-            $errors['address'] = 'The address field is required.';
+        if ($address === "") {
+            $errors["address"] = "The address field is required.";
         }
 
-        if ($password === '') {
-            $errors['password'] = 'The password field is required.';
+        if ($password === "") {
+            $errors["password"] = "The password field is required.";
         } elseif (strlen($password) < 8) {
-            $errors['password'] = 'The password must be at least 8 characters.';
+            $errors["password"] = "The password must be at least 8 characters.";
         }
 
         if ($errors !== []) {
-            return back()->withErrors($errors)->withInput($request->except('password'));
+            return back()->withErrors($errors)->withInput($request->except("password"));
         }
 
         $user = User::create([
-            'username' => $username,
-            'name' => $name,
-            'email' => $email,
-            'address' => $address,
-            'password' => $password,
-            'role' => 'member',
+            "username" => $username,
+            "name" => $name,
+            "email" => $email,
+            "address" => $address,
+            "password" => $password,
+            "role" => "member",
         ]);
 
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('home');
+        return redirect()->route("home");
     }
 
     public function logout(Request $request): RedirectResponse
@@ -114,6 +114,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route("login");
     }
 }
