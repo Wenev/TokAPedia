@@ -30,6 +30,13 @@ class SearchTest extends TestCase
         $this->from(route("search"))->get(route("search", ["q" => ""]))->assertSessionHasErrors("q");
     }
 
+    public function test_empty_search_from_home_shows_error_under_search_bar(): void
+    {
+        $this->from(route("home"))->followingRedirects()->get(route("search", ["q" => ""]))
+            ->assertSee("Products")
+            ->assertSee("Please enter a product name to search.");
+    }
+
     public function test_search_results_are_paginated(): void
     {
         Product::factory()->count(15)->create(["name" => "Gadget"]);

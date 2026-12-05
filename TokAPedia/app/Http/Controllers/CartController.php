@@ -25,7 +25,8 @@ class CartController extends Controller
             return back()->withErrors(["quantity" => "The product was not found."]);
         }
 
-        $quantity = filter_var($request->input("quantity"), FILTER_VALIDATE_INT);
+        $input = trim((string) $request->input("quantity"));
+        $quantity = $input === "" ? 1 : filter_var($input, FILTER_VALIDATE_INT);
 
         if ($quantity === false || $quantity < 1) {
             return back()->withErrors(["quantity" => "The quantity must be a whole number of at least 1."])->withInput();

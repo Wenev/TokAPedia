@@ -34,6 +34,26 @@ class ShoppingTest extends TestCase
         $this->assertDatabaseCount("carts", 0);
     }
 
+    public function test_empty_quantity_defaults_to_one(): void
+    {
+        $member = User::factory()->create();
+        $product = Product::factory()->create(["stock" => 5]);
+
+        $response = $this->actingAs($member)->post(route("cart.store"), ["product_id" => $product->id, "quantity" => ""]);
+
+        $response->assertRedirect(route("cart.index"));
+        $this->assertDatabaseHas("carts", ["user_id" => $member->id, "product_id" => $product->id, "quantity" => 1]);
+    }
+
+    public function test_non_numeric_quantity_is_rejected(): void
+    {
+        $member = User::factory()->create();
+        $product = Product::factory()->create(["stock" => 5]);
+
+        $this->actingAs($member)->post(route("cart.store"), ["product_id" => $product->id, "quantity" => "abc"])->assertSessionHasErrors("quantity");
+        $this->assertDatabaseCount("carts", 0);
+    }
+
     public function test_adding_the_same_product_merges_and_respects_stock(): void
     {
         $member = User::factory()->create();
@@ -87,6 +107,24 @@ class ShoppingTest extends TestCase
         $this->assertDatabaseHas("products", ["id" => $first->id, "stock" => 8]);
         $this->assertDatabaseHas("products", ["id" => $second->id, "stock" => 0]);
         $this->assertDatabaseCount("carts", 0);
+    }
+
+    public function test_checkout_aborts_when_stock_is_no_longer_enough(): void
+    {
+        $member = User::factory()->create();
+        $first = Product::factory()->create(["stock" => 10]);
+        $second = Product::factory()->create(["name" => "Scarce Item", "stock" => 5]);
+        Cart::factory()->create(["user_id" => $member->id, "product_id" => $first->id, "quantity" => 2]);
+        Cart::factory()->create(["user_id" => $member->id, "product_id" => $second->id, "quantity" => 4]);
+        $second->update(["stock" => 1]);
+
+        $response = $this->actingAs($member)->post(route("checkout.process"), ["shipping_address" => "Jl. Test 1"]);
+
+        $response->assertRedirect(route("cart.index"))->assertSessionHas("error", "Not enough stock for Scarce Item.");
+        $this->assertDatabaseCount("transactions", 0);
+        $this->assertDatabaseCount("carts", 2);
+        $this->assertDatabaseHas("products", ["id" => $first->id, "stock" => 10]);
+        $this->assertDatabaseHas("products", ["id" => $second->id, "stock" => 1]);
     }
 
     public function test_checkout_requires_a_shipping_address(): void

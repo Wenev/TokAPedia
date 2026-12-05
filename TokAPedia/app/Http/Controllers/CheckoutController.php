@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use App\Models\Transaction;
 use App\Models\TransactionDetail;
 use Illuminate\Contracts\View\View;
@@ -36,13 +37,20 @@ class CheckoutController extends Controller
         if ($address === "") {
             return back()->withErrors(["shipping_address" => "The shipping address is required."])->withInput();
         }
-        foreach ($carts as $cart) {
-            if ($cart->quantity > $cart->product->stock) {
-                return redirect()->route("cart.index")->with("error", "Not enough stock for {$cart->product->name}.");
-            }
-        }
 
-        $transaction = DB::transaction(function () use ($request, $carts, $address) {
+        $lacking = null;
+
+        $transaction = DB::transaction(function () use ($request, $carts, $address, &$lacking) {
+            foreach ($carts as $cart) {
+                $product = Product::lockForUpdate()->find($cart->product_id);
+
+                if ($cart->quantity > $product->stock) {
+                    $lacking = $product->name;
+
+                    return null;
+                }
+            }
+
             $transaction = Transaction::create([
                 "user_id" => $request->user()->id,
                 "shipping_address" => $address,
@@ -63,6 +71,10 @@ class CheckoutController extends Controller
 
             return $transaction;
         });
+
+        if ($transaction === null) {
+            return redirect()->route("cart.index")->with("error", "Not enough stock for {$lacking}.");
+        }
 
         return redirect()->route("transactions.show", $transaction)->with("success", "Checkout completed.");
     }

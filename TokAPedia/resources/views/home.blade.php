@@ -14,6 +14,9 @@
         <input class="form-control" type="text" name="q" value="{{ old("q") }}" placeholder="Search product name...">
         <button type="submit" class="btn btn-primary">Search</button>
     </form>
+    @error("q")
+        <div class="text-danger mb-3">{{ $message }}</div>
+    @enderror
 
     @if ($products->isEmpty())
         <div class="alert alert-info">No product found.</div>
