@@ -28,6 +28,7 @@ class ProductFactory extends Factory
                 'images/products/kid-a.png',
                 'images/products/ok-computer.png',
                 'images/products/iphone-16e.jpg',
+                'images/products/iphone-duo.jpg',
                 'images/products/indomie.jpg',
             ]),
         ];
