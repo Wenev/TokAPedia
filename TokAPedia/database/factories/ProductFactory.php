@@ -24,7 +24,12 @@ class ProductFactory extends Factory
             'description' => fake()->paragraph(),
             'price' => fake()->numberBetween(10, 2000) * 1000,
             'stock' => fake()->numberBetween(1, 100),
-            'image' => 'images/products/product-'.fake()->numberBetween(1, 4).'.svg',
+            'image' => fake()->randomElement([
+                'images/products/kid-a.png',
+                'images/products/ok-computer.png',
+                'images/products/iphone-16e.jpg',
+                'images/products/indomie.jpg',
+            ]),
         ];
     }
 }

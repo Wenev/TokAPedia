@@ -57,7 +57,7 @@ class ProductTest extends TestCase
     public function test_product_can_be_updated_without_new_image(): void
     {
         $admin = User::factory()->admin()->create();
-        $product = Product::factory()->create(['image' => 'images/products/product-1.svg']);
+        $product = Product::factory()->create(['image' => 'images/products/kid-a.png']);
 
         $response = $this->actingAs($admin)->put(route('admin.products.update', $product), [
             'name' => 'Renamed',
@@ -68,7 +68,7 @@ class ProductTest extends TestCase
         ]);
 
         $response->assertRedirect(route('admin.products.index'));
-        $this->assertDatabaseHas('products', ['id' => $product->id, 'name' => 'Renamed', 'image' => 'images/products/product-1.svg']);
+        $this->assertDatabaseHas('products', ['id' => $product->id, 'name' => 'Renamed', 'image' => 'images/products/kid-a.png']);
     }
 
     public function test_product_can_be_deleted(): void
