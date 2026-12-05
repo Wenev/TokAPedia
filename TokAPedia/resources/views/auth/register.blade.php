@@ -3,45 +3,47 @@
 @section("title", "Register - TokAPedia")
 
 @section("content")
-    <div class="card" style="max-width: 520px; margin: 0 auto;">
-        <h1>Register</h1>
-        <form class="stack" method="POST" action="{{ route("register") }}">
-            @csrf
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card card-body">
+                <h1 class="h3">Register</h1>
+                <form method="POST" action="{{ route("register") }}">
+                    @csrf
 
-            <label for="username">Username</label>
-            <input id="username" type="text" name="username" value="{{ old("username") }}" required autofocus>
-            @error("username")
-                <p class="field-error">{{ $message }}</p>
-            @enderror
+                    <label class="form-label" for="username">Username</label>
+                    <input class="form-control" id="username" type="text" name="username" value="{{ old("username") }}" required autofocus>
+                    @error("username")
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
 
-            <label for="name">Full Name</label>
-            <input id="name" type="text" name="name" value="{{ old("name") }}" required>
-            @error("name")
-                <p class="field-error">{{ $message }}</p>
-            @enderror
+                    <label class="form-label mt-3" for="name">Full Name</label>
+                    <input class="form-control" id="name" type="text" name="name" value="{{ old("name") }}" required>
+                    @error("name")
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
 
-            <label for="email">Email</label>
-            <input id="email" type="email" name="email" value="{{ old("email") }}" required>
-            @error("email")
-                <p class="field-error">{{ $message }}</p>
-            @enderror
+                    <label class="form-label mt-3" for="email">Email</label>
+                    <input class="form-control" id="email" type="email" name="email" value="{{ old("email") }}" required>
+                    @error("email")
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
 
-            <label for="address">Address</label>
-            <textarea id="address" name="address" rows="3" required>{{ old("address") }}</textarea>
-            @error("address")
-                <p class="field-error">{{ $message }}</p>
-            @enderror
+                    <label class="form-label mt-3" for="address">Address</label>
+                    <textarea class="form-control" id="address" name="address" rows="3" required>{{ old("address") }}</textarea>
+                    @error("address")
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
 
-            <label for="password">Password</label>
-            <input id="password" type="password" name="password" required>
-            @error("password")
-                <p class="field-error">{{ $message }}</p>
-            @enderror
+                    <label class="form-label mt-3" for="password">Password</label>
+                    <input class="form-control" id="password" type="password" name="password" required>
+                    @error("password")
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
 
-            <div class="actions" style="margin-top: 16px;">
-                <button type="submit" class="btn">Register</button>
-                <a class="btn btn-secondary" href="{{ route("login") }}">Login</a>
+                    <button type="submit" class="btn btn-primary mt-3">Register</button>
+                    <a class="btn btn-secondary mt-3" href="{{ route("login") }}">Login</a>
+                </form>
             </div>
-        </form>
+        </div>
     </div>
 @endsection

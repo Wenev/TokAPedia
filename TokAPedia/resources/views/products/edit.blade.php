@@ -7,54 +7,52 @@
     <!-- The only way to do great work is to love what you do. - Steve Jobs -->
     <h1>Update Product</h1>
 
-    <form class="card stack" method="POST" action="{{ route("admin.products.update", $product) }}" enctype="multipart/form-data">
+    <form method="POST" action="{{ route("admin.products.update", $product) }}" enctype="multipart/form-data">
         @csrf
         @method("PUT")
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" value="{{ old("name", $product->name) }}">
+        <label class="form-label" for="name">Name</label>
+        <input class="form-control" type="text" id="name" name="name" value="{{ old("name", $product->name) }}">
         @error("name")
-            <p class="field-error">{{ $message }}</p>
+            <div class="text-danger">{{ $message }}</div>
         @enderror
 
-        <label for="description">Description</label>
-        <textarea id="description" name="description" rows="4">{{ old("description", $product->description) }}</textarea>
+        <label class="form-label mt-3" for="description">Description</label>
+        <textarea class="form-control" id="description" name="description" rows="4">{{ old("description", $product->description) }}</textarea>
         @error("description")
-            <p class="field-error">{{ $message }}</p>
+            <div class="text-danger">{{ $message }}</div>
         @enderror
 
-        <label for="price">Price</label>
-        <input type="number" id="price" name="price" value="{{ old("price", $product->price) }}">
+        <label class="form-label mt-3" for="price">Price</label>
+        <input class="form-control" type="number" id="price" name="price" value="{{ old("price", $product->price) }}">
         @error("price")
-            <p class="field-error">{{ $message }}</p>
+            <div class="text-danger">{{ $message }}</div>
         @enderror
 
-        <label for="stock">Stock</label>
-        <input type="number" id="stock" name="stock" value="{{ old("stock", $product->stock) }}">
+        <label class="form-label mt-3" for="stock">Stock</label>
+        <input class="form-control" type="number" id="stock" name="stock" value="{{ old("stock", $product->stock) }}">
         @error("stock")
-            <p class="field-error">{{ $message }}</p>
+            <div class="text-danger">{{ $message }}</div>
         @enderror
 
-        <label for="category_id">Category</label>
-        <select id="category_id" name="category_id">
+        <label class="form-label mt-3" for="category_id">Category</label>
+        <select class="form-select" id="category_id" name="category_id">
             @foreach ($categories as $category)
                 <option value="{{ $category->id }}" @selected(old("category_id", $product->category_id) == $category->id)>{{ $category->name }}</option>
             @endforeach
         </select>
         @error("category_id")
-            <p class="field-error">{{ $message }}</p>
+            <div class="text-danger">{{ $message }}</div>
         @enderror
 
-        <label for="image">Image</label>
-        <img src="{{ asset($product->image) }}" alt="{{ $product->name }}" width="160">
-        <input type="file" id="image" name="image">
+        <label class="form-label mt-3" for="image">Image</label>
+        <div><img class="img-thumbnail mb-2" src="{{ asset($product->image) }}" alt="{{ $product->name }}" width="160"></div>
+        <input class="form-control" type="file" id="image" name="image">
         @error("image")
-            <p class="field-error">{{ $message }}</p>
+            <div class="text-danger">{{ $message }}</div>
         @enderror
 
-        <div class="actions">
-            <button type="submit" class="btn">Update</button>
-            <a class="btn btn-secondary" href="{{ route("admin.products.index") }}">Cancel</a>
-        </div>
+        <button type="submit" class="btn btn-primary mt-3">Update</button>
+        <a class="btn btn-secondary mt-3" href="{{ route("admin.products.index") }}">Cancel</a>
     </form>
 </div>
 @endsection

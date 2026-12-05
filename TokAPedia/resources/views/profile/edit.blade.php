@@ -7,45 +7,43 @@
     <!-- The only way to do great work is to love what you do. - Steve Jobs -->
     <h1>Profile</h1>
 
-    <form class="card stack" method="POST" action="{{ route("profile.update") }}">
+    <form method="POST" action="{{ route("profile.update") }}">
         @csrf
         @method("PUT")
-        <label for="username">Username</label>
-        <input type="text" id="username" name="username" value="{{ old("username", $user->username) }}">
+        <label class="form-label" for="username">Username</label>
+        <input class="form-control" type="text" id="username" name="username" value="{{ old("username", $user->username) }}">
         @error("username")
-            <p class="field-error">{{ $message }}</p>
+            <div class="text-danger">{{ $message }}</div>
         @enderror
 
-        <label for="name">Full Name</label>
-        <input type="text" id="name" name="name" value="{{ old("name", $user->name) }}">
+        <label class="form-label mt-3" for="name">Full Name</label>
+        <input class="form-control" type="text" id="name" name="name" value="{{ old("name", $user->name) }}">
         @error("name")
-            <p class="field-error">{{ $message }}</p>
+            <div class="text-danger">{{ $message }}</div>
         @enderror
 
-        <label for="email">Email</label>
-        <input type="text" id="email" name="email" value="{{ old("email", $user->email) }}">
+        <label class="form-label mt-3" for="email">Email</label>
+        <input class="form-control" type="text" id="email" name="email" value="{{ old("email", $user->email) }}">
         @error("email")
-            <p class="field-error">{{ $message }}</p>
+            <div class="text-danger">{{ $message }}</div>
         @enderror
 
-        <label for="address">Address</label>
-        <textarea id="address" name="address" rows="3">{{ old("address", $user->address) }}</textarea>
+        <label class="form-label mt-3" for="address">Address</label>
+        <textarea class="form-control" id="address" name="address" rows="3">{{ old("address", $user->address) }}</textarea>
         @error("address")
-            <p class="field-error">{{ $message }}</p>
+            <div class="text-danger">{{ $message }}</div>
         @enderror
 
-        <label for="password">New Password (leave blank to keep the current one)</label>
-        <input type="password" id="password" name="password">
+        <label class="form-label mt-3" for="password">New Password (leave blank to keep the current one)</label>
+        <input class="form-control" type="password" id="password" name="password">
         @error("password")
-            <p class="field-error">{{ $message }}</p>
+            <div class="text-danger">{{ $message }}</div>
         @enderror
 
-        <label>Role</label>
-        <input type="text" value="{{ $user->role }}" disabled>
+        <label class="form-label mt-3" for="role">Role</label>
+        <input class="form-control" type="text" id="role" value="{{ $user->role }}" disabled>
 
-        <div class="actions">
-            <button type="submit" class="btn">Save</button>
-        </div>
+        <button type="submit" class="btn btn-primary mt-3">Save</button>
     </form>
 </div>
 @endsection

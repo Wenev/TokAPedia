@@ -7,24 +7,24 @@
     <h1>Products</h1>
 
     @if (! empty($lastSearch))
-        <p class="muted">Last searched: <strong>{{ $lastSearch }}</strong></p>
+        <p class="text-muted">Last searched: <strong>{{ $lastSearch }}</strong></p>
     @endif
 
-    <form class="search-form" method="GET" action="{{ route("search") }}">
-        <input type="text" name="q" value="{{ old("q") }}" placeholder="Search product name...">
-        <button type="submit" class="btn">Search</button>
+    <form class="input-group mb-3" method="GET" action="{{ route("search") }}">
+        <input class="form-control" type="text" name="q" value="{{ old("q") }}" placeholder="Search product name...">
+        <button type="submit" class="btn btn-primary">Search</button>
     </form>
 
     @if ($products->isEmpty())
-        <div class="card empty">No product found.</div>
+        <div class="alert alert-info">No product found.</div>
     @else
-        <div class="grid">
+        <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-3">
             @foreach ($products as $product)
                 @include("products.card")
             @endforeach
         </div>
 
-        <div class="pagination-wrap">
+        <div class="mt-3">
             {{ $products->links() }}
         </div>
     @endif

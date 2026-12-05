@@ -7,16 +7,16 @@
     <!-- Waste no more time arguing what a good man should be, be one. - Marcus Aurelius -->
     <h1>Manage Category</h1>
 
-    <form class="card row-form" method="POST" action="{{ route("admin.categories.store") }}">
+    <form class="input-group mb-3" method="POST" action="{{ route("admin.categories.store") }}">
         @csrf
-        <input type="text" name="name" value="{{ old("name") }}" placeholder="New category name">
-        <button type="submit" class="btn">Create</button>
+        <input class="form-control" type="text" name="name" value="{{ old("name") }}" placeholder="New category name">
+        <button type="submit" class="btn btn-primary">Create</button>
     </form>
     @error("name")
-        <p class="field-error">{{ $message }}</p>
+        <div class="text-danger mb-3">{{ $message }}</div>
     @enderror
 
-    <table>
+    <table class="table">
         <thead>
             <tr>
                 <th>Category</th>
@@ -28,14 +28,14 @@
                 <tr>
                     <td>{{ $category->name }}</td>
                     <td>
-                        <form class="row-form" method="POST" action="{{ route("admin.categories.update", $category) }}">
+                        <form class="input-group" method="POST" action="{{ route("admin.categories.update", $category) }}">
                             @csrf
                             @method("PUT")
-                            <input type="text" name="name" value="{{ $errors->has("name_".$category->id) ? old("name") : $category->name }}">
+                            <input class="form-control" type="text" name="name" value="{{ $errors->has("name_".$category->id) ? old("name") : $category->name }}">
                             <button type="submit" class="btn btn-secondary">Update</button>
                         </form>
                         @error("name_".$category->id)
-                            <p class="field-error">{{ $message }}</p>
+                            <div class="text-danger">{{ $message }}</div>
                         @enderror
                     </td>
                 </tr>

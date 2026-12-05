@@ -5,28 +5,28 @@
 @section("content")
 <div>
     <!-- I have not failed. I've just found 10,000 ways that won't work. - Thomas Edison -->
-    <div class="detail card">
-        <img src="{{ asset($product->image) }}" alt="{{ $product->name }}">
-        <div>
+    <div class="row">
+        <div class="col-md-6">
+            <img class="img-fluid" src="{{ asset($product->image) }}" alt="{{ $product->name }}">
+        </div>
+        <div class="col-md-6">
             <h1>{{ $product->name }}</h1>
-            <p class="muted">{{ $product->category->name }}</p>
-            <p class="price">Rp {{ number_format($product->price, 0, ",", ".") }}</p>
-            <p class="muted">Stock: {{ $product->stock }}</p>
+            <p>{{ $product->category->name }}</p>
+            <p>Rp {{ number_format($product->price, 0, ",", ".") }}</p>
+            <p>Stock: {{ $product->stock }}</p>
             <p>{{ $product->description }}</p>
 
             @guest
-                <a class="btn" href="{{ route("login") }}">Login to Buy</a>
+                <a class="btn btn-primary" href="{{ route("login") }}">Login to Buy</a>
             @endguest
             @auth
                 @if (auth()->user()->isMember())
-                    <form class="stack" method="POST" action="{{ route("cart.store") }}">
+                    <form method="POST" action="{{ route("cart.store") }}">
                         @csrf
                         <input type="hidden" name="product_id" value="{{ $product->id }}">
-                        <label for="quantity">Quantity</label>
-                        <input type="number" id="quantity" name="quantity" value="{{ old("quantity", 1) }}">
-                        <div class="actions">
-                            <button type="submit" class="btn btn-success">Add to Cart</button>
-                        </div>
+                        <label class="form-label" for="quantity">Quantity</label>
+                        <input class="form-control mb-3" type="number" id="quantity" name="quantity" value="{{ old("quantity", 1) }}">
+                        <button type="submit" class="btn btn-primary">Add to Cart</button>
                     </form>
                 @endif
             @endauth

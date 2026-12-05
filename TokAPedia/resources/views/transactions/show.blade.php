@@ -7,13 +7,13 @@
     <!-- Happiness is not something readymade. It comes from your own actions. - Dalai Lama -->
     <h1>Receipt</h1>
 
-    <div class="card">
+    <div class="card card-body mb-3">
         <p>Transaction ID: <strong>{{ $transaction->id }}</strong></p>
         <p>Date: {{ $transaction->created_at->format("d M Y H:i") }}</p>
-        <p>Shipping Address: {{ $transaction->shipping_address }}</p>
+        <p class="mb-0">Shipping Address: {{ $transaction->shipping_address }}</p>
     </div>
 
-    <table>
+    <table class="table">
         <thead>
             <tr>
                 <th>Product</th>
@@ -34,7 +34,7 @@
         </tbody>
     </table>
 
-    <p class="price">Total: Rp {{ number_format($transaction->total_price, 0, ",", ".") }}</p>
+    <p>Total: Rp {{ number_format($transaction->total_price, 0, ",", ".") }}</p>
     <a class="btn btn-secondary" href="{{ route("transactions.index") }}">Back to History</a>
 </div>
 @endsection

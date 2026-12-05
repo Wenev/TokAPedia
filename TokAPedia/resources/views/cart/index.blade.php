@@ -8,9 +8,9 @@
     <h1>Cart</h1>
 
     @if ($carts->isEmpty())
-        <div class="card empty">Your cart is empty.</div>
+        <div class="alert alert-info">Your cart is empty.</div>
     @else
-        <table>
+        <table class="table">
             <thead>
                 <tr>
                     <th>Product</th>
@@ -26,14 +26,14 @@
                         <td>{{ $cart->product->name }}</td>
                         <td>Rp {{ number_format($cart->product->price, 0, ",", ".") }}</td>
                         <td>
-                            <form class="row-form" method="POST" action="{{ route("cart.update", $cart) }}">
+                            <form class="input-group" method="POST" action="{{ route("cart.update", $cart) }}">
                                 @csrf
                                 @method("PUT")
-                                <input type="number" name="quantity" value="{{ $errors->has("quantity_".$cart->id) ? old("quantity") : $cart->quantity }}">
+                                <input class="form-control" type="number" name="quantity" value="{{ $errors->has("quantity_".$cart->id) ? old("quantity") : $cart->quantity }}">
                                 <button type="submit" class="btn btn-secondary">Update</button>
                             </form>
                             @error("quantity_".$cart->id)
-                                <p class="field-error">{{ $message }}</p>
+                                <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </td>
                         <td>Rp {{ number_format($cart->product->price * $cart->quantity, 0, ",", ".") }}</td>
@@ -49,8 +49,8 @@
             </tbody>
         </table>
 
-        <p class="price">Total: Rp {{ number_format($carts->sum(fn ($cart) => $cart->product->price * $cart->quantity), 0, ",", ".") }}</p>
-        <a class="btn" href="{{ route("checkout.show") }}">Checkout</a>
+        <p>Total: Rp {{ number_format($carts->sum(fn ($cart) => $cart->product->price * $cart->quantity), 0, ",", ".") }}</p>
+        <a class="btn btn-primary" href="{{ route("checkout.show") }}">Checkout</a>
     @endif
 </div>
 @endsection

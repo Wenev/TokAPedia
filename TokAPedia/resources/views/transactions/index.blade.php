@@ -8,9 +8,9 @@
     <h1>Transaction History</h1>
 
     @if ($transactions->isEmpty())
-        <div class="card empty">You have no transactions yet.</div>
+        <div class="alert alert-info">You have no transactions yet.</div>
     @else
-        <table>
+        <table class="table">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -31,7 +31,7 @@
             </tbody>
         </table>
 
-        <div class="pagination-wrap">{{ $transactions->links() }}</div>
+        {{ $transactions->links() }}
     @endif
 </div>
 @endsection
