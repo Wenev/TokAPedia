@@ -3,6 +3,7 @@
 @section('title', 'Home - TokAPedia')
 
 @section('content')
+    <!-- The only way to do great work is to love what you do. - Steve Jobs -->
     <h1>Products</h1>
 
     @if (! empty($lastSearch))
