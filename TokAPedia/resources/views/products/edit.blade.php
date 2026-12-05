@@ -51,7 +51,7 @@
             <div class="text-danger">{{ $message }}</div>
         @enderror
 
-        <button type="submit" class="btn btn-primary mt-3">Update</button>
+        <button type="submit" class="btn btn-primary mt-3">Update Product</button>
         <a class="btn btn-secondary mt-3" href="{{ route("admin.products.index") }}">Cancel</a>
     </form>
 </div>

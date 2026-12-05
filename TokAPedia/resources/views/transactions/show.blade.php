@@ -35,6 +35,7 @@
     </table>
 
     <p>Total: Rp {{ number_format($transaction->total_price, 0, ",", ".") }}</p>
-    <a class="btn btn-secondary" href="{{ route("transactions.index") }}">Back to History</a>
+    <a class="btn btn-primary" href="{{ route("transactions.index") }}">View History</a>
+    <a class="btn btn-secondary" href="{{ route("home") }}">Back to Home</a>
 </div>
 @endsection

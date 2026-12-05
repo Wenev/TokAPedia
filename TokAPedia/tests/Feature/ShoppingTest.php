@@ -127,6 +127,19 @@ class ShoppingTest extends TestCase
         $this->assertDatabaseHas("products", ["id" => $second->id, "stock" => 1]);
     }
 
+    public function test_receipt_links_to_history_and_home(): void
+    {
+        $member = User::factory()->create();
+        $transaction = Transaction::factory()->create(["user_id" => $member->id]);
+
+        $this->actingAs($member)->get(route("transactions.show", $transaction))
+            ->assertSee("View History")
+            ->assertSee(route("transactions.index"))
+            ->assertSee("Back to Home")
+            ->assertSee(route("home"))
+            ->assertDontSee("Back to History");
+    }
+
     public function test_checkout_requires_a_shipping_address(): void
     {
         $member = User::factory()->create();

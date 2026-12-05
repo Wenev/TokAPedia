@@ -43,7 +43,7 @@
         <label class="form-label mt-3" for="role">Role</label>
         <input class="form-control" type="text" id="role" value="{{ $user->role }}" disabled>
 
-        <button type="submit" class="btn btn-primary mt-3">Save</button>
+        <button type="submit" class="btn btn-primary mt-3">Update Profile</button>
     </form>
 </div>
 @endsection
