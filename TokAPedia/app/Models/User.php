@@ -36,12 +36,24 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    public function carts(): HasMany {
+    public function carts(): HasMany
+    {
         return $this->hasMany(Cart::class);
     }
 
-    public function transactions(): HasMany {
+    public function transactions(): HasMany
+    {
         return $this->hasMany(Transaction::class);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isMember(): bool
+    {
+        return $this->role === 'member';
     }
 
     /**
