@@ -26,16 +26,22 @@ class ProfileController extends Controller
 
         if ($username === "") {
             $errors["username"] = "The username field is required.";
+        } elseif (strlen($username) > 255) {
+            $errors["username"] = "The username must not exceed 255 characters.";
         } elseif (User::where("username", $username)->where("id", "!=", $user->id)->exists()) {
             $errors["username"] = "The username has already been taken.";
         }
 
         if ($name === "") {
             $errors["name"] = "The full name field is required.";
+        } elseif (strlen($name) > 255) {
+            $errors["name"] = "The full name must not exceed 255 characters.";
         }
 
         if ($email === "") {
             $errors["email"] = "The email field is required.";
+        } elseif (strlen($email) > 255) {
+            $errors["email"] = "The email must not exceed 255 characters.";
         } elseif (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $errors["email"] = "The email must be a valid email address.";
         } elseif (User::where("email", $email)->where("id", "!=", $user->id)->exists()) {
@@ -44,6 +50,8 @@ class ProfileController extends Controller
 
         if ($address === "") {
             $errors["address"] = "The address field is required.";
+        } elseif (strlen($address) > 65535) {
+            $errors["address"] = "The address must not exceed 65535 characters.";
         }
 
         if ($password !== "" && strlen($password) < 8) {

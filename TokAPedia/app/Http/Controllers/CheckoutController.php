@@ -28,17 +28,22 @@ class CheckoutController extends Controller
 
     public function process(Request $request): RedirectResponse
     {
-        $carts = $request->user()->carts()->with("product")->get();
         $address = trim((string) $request->input("shipping_address"));
 
-        if ($carts->isEmpty()) {
-            return redirect()->route("cart.index")->with("error", "Your cart is empty.");
-        }
         if ($address === "") {
             return back()->withErrors(["shipping_address" => "The shipping address field is required."])->withInput();
         }
+        if (strlen($address) > 65535) {
+            return back()->withErrors(["shipping_address" => "The shipping address must not exceed 65535 characters."])->withInput();
+        }
 
-        return DB::transaction(function () use ($request, $carts, $address): RedirectResponse {
+        return DB::transaction(function () use ($request, $address): RedirectResponse {
+            $carts = $request->user()->carts()->lockForUpdate()->get();
+
+            if ($carts->isEmpty()) {
+                return redirect()->route("cart.index")->with("error", "Your cart is empty.");
+            }
+
             $products = [];
 
             foreach ($carts as $cart) {

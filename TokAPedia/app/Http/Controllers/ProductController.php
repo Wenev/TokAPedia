@@ -132,28 +132,38 @@ class ProductController extends Controller
 
         if ($description === "") {
             $errors["description"] = "The description field is required.";
+        } elseif (strlen($description) > 65535) {
+            $errors["description"] = "The description must not exceed 65535 characters.";
         }
 
         if ($price === null || $price === "") {
             $errors["price"] = "The price field is required.";
         } elseif (! ctype_digit((string) $price) || (int) $price < 1) {
             $errors["price"] = "The price must be a whole number of at least 1.";
+        } elseif (strlen($price) > 9) {
+            $errors["price"] = "The price must not exceed 999999999.";
         }
 
         if ($stock === null || $stock === "") {
             $errors["stock"] = "The stock field is required.";
         } elseif (! ctype_digit((string) $stock)) {
             $errors["stock"] = "The stock must be a whole number of 0 or more.";
+        } elseif (strlen($stock) > 9) {
+            $errors["stock"] = "The stock must not exceed 999999999.";
         }
 
-        if (! Category::where("id", $request->input("category_id"))->exists()) {
+        $categoryId = (string) $request->input("category_id");
+
+        if (! ctype_digit($categoryId) || ! Category::where("id", $categoryId)->exists()) {
             $errors["category_id"] = "Please choose a category.";
         }
 
         if ($request->hasFile("image")) {
             $image = $request->file("image");
 
-            if (! $image->isValid() || ! in_array($image->extension(), ["jpg", "jpeg", "png", "gif", "webp"])) {
+            if (is_array($image)) {
+                $errors["image"] = "The image must be a single file.";
+            } elseif (! $image->isValid() || ! in_array($image->extension(), ["jpg", "jpeg", "png", "gif", "webp"])) {
                 $errors["image"] = "The image must be a jpg, png, gif or webp file.";
             } elseif ($image->getSize() > self::MAX_IMAGE_BYTES) {
                 $errors["image"] = "The image must not be larger than 2 MB.";

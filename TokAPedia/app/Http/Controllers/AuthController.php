@@ -80,6 +80,8 @@ class AuthController extends Controller
 
         if ($address === "") {
             $errors["address"] = "The address field is required.";
+        } elseif (strlen($address) > 65535) {
+            $errors["address"] = "The address must not exceed 65535 characters.";
         }
 
         if ($password === "") {
