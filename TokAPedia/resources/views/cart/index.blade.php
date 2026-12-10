@@ -24,7 +24,7 @@
                 @foreach ($carts as $cart)
                     <tr>
                         <td>{{ $cart->product->name }}</td>
-                        <td>Rp {{ number_format($cart->product->price, 0, ",", ".") }}</td>
+                        <td><x-price :amount="$cart->product->price" /></td>
                         <td>
                             <form class="input-group" method="POST" action="{{ route("cart.update", $cart) }}">
                                 @csrf
@@ -36,7 +36,7 @@
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </td>
-                        <td>Rp {{ number_format($cart->product->price * $cart->quantity, 0, ",", ".") }}</td>
+                        <td><x-price :amount="$cart->subtotal" /></td>
                         <td>
                             <form method="POST" action="{{ route("cart.destroy", $cart) }}">
                                 @csrf
@@ -49,7 +49,7 @@
             </tbody>
         </table>
 
-        <p>Total: Rp {{ number_format($carts->sum(fn ($cart) => $cart->product->price * $cart->quantity), 0, ",", ".") }}</p>
+        <p>Total: <x-price :amount='$carts->sum("subtotal")' /></p>
         <a class="btn btn-primary" href="{{ route("checkout.show") }}">Checkout</a>
     @endif
 </div>

@@ -5,6 +5,10 @@
 @section("content")
 <div>
     <!-- I have not failed. I've just found 10,000 ways that won't work. - Thomas Edison -->
+    @error("quantity")
+        <div class="alert alert-danger">{{ $message }}</div>
+    @enderror
+
     <div class="row">
         <div class="col-md-6">
             <img class="img-fluid" src="{{ asset($product->image) }}" alt="{{ $product->name }}">
@@ -12,7 +16,7 @@
         <div class="col-md-6">
             <h1>{{ $product->name }}</h1>
             <p>{{ $product->category->name }}</p>
-            <p>Rp {{ number_format($product->price, 0, ",", ".") }}</p>
+            <p><x-price :amount="$product->price" /></p>
             <p>Stock: {{ $product->stock }}</p>
             <p>{{ $product->description }}</p>
 

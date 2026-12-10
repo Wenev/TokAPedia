@@ -88,7 +88,7 @@ class AuthController extends Controller
             $errors["password"] = "The password must be at least 8 characters.";
         }
 
-        if ($errors !== []) {
+        if (count($errors) > 0) {
             return back()->withErrors($errors)->withInput($request->except("password"));
         }
 

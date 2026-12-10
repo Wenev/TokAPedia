@@ -19,11 +19,7 @@ class CartController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $product = Product::find($request->input("product_id"));
-
-        if ($product === null) {
-            return back()->withErrors(["quantity" => "The product was not found."]);
-        }
+        $product = Product::findOrFail($request->input("product_id"));
 
         $input = trim((string) $request->input("quantity"));
         $quantity = $input === "" ? 1 : filter_var($input, FILTER_VALIDATE_INT);

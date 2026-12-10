@@ -24,7 +24,7 @@
                     <tr>
                         <td>{{ $transaction->id }}</td>
                         <td>{{ $transaction->created_at->format("d M Y H:i") }}</td>
-                        <td>Rp {{ number_format($transaction->total_price, 0, ",", ".") }}</td>
+                        <td><x-price :amount="$transaction->total_price" /></td>
                         <td><a class="btn btn-secondary" href="{{ route("transactions.show", $transaction) }}">Detail</a></td>
                     </tr>
                 @endforeach

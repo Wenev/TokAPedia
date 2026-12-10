@@ -52,10 +52,6 @@
                 <div class="alert alert-danger">{{ session("error") }}</div>
             @endif
 
-            @error("quantity")
-                <div class="alert alert-danger">{{ $message }}</div>
-            @enderror
-
             @yield("content")
         </div>
     </main>

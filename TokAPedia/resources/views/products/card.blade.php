@@ -5,7 +5,7 @@
         <div class="card-body">
             <h5 class="card-title">{{ $product->name }}</h5>
             <p class="card-text">{{ $product->category->name }}</p>
-            <p class="card-text">Rp {{ number_format($product->price, 0, ",", ".") }}</p>
+            <p class="card-text"><x-price :amount="$product->price" /></p>
             <p class="card-text">Stock: {{ $product->stock }}</p>
             <div class="d-grid gap-2">
                 <a class="btn btn-secondary" href="{{ route("products.show", $product) }}">Detail</a>

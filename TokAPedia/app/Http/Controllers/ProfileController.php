@@ -25,17 +25,17 @@ class ProfileController extends Controller
         $errors = [];
 
         if ($username === "") {
-            $errors["username"] = "The username is required.";
+            $errors["username"] = "The username field is required.";
         } elseif (User::where("username", $username)->where("id", "!=", $user->id)->exists()) {
             $errors["username"] = "The username has already been taken.";
         }
 
         if ($name === "") {
-            $errors["name"] = "The full name is required.";
+            $errors["name"] = "The full name field is required.";
         }
 
         if ($email === "") {
-            $errors["email"] = "The email is required.";
+            $errors["email"] = "The email field is required.";
         } elseif (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $errors["email"] = "The email must be a valid email address.";
         } elseif (User::where("email", $email)->where("id", "!=", $user->id)->exists()) {
@@ -43,7 +43,7 @@ class ProfileController extends Controller
         }
 
         if ($address === "") {
-            $errors["address"] = "The address is required.";
+            $errors["address"] = "The address field is required.";
         }
 
         if ($password !== "" && strlen($password) < 8) {

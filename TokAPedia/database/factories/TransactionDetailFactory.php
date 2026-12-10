@@ -19,13 +19,11 @@ class TransactionDetailFactory extends Factory
      */
     public function definition(): array
     {
-        $product = Product::factory()->create();
-
         return [
             "transaction_id" => Transaction::factory(),
-            "product_id" => $product->id,
-            "product_name" => $product->name,
-            "price" => $product->price,
+            "product_id" => Product::factory(),
+            "product_name" => fn (array $attributes) => Product::find($attributes["product_id"])->name,
+            "price" => fn (array $attributes) => Product::find($attributes["product_id"])->price,
             "quantity" => fake()->numberBetween(1, 3),
         ];
     }

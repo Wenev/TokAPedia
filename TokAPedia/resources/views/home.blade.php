@@ -4,6 +4,10 @@
 
 @section("content")
     <!-- The only way to do great work is to love what you do. - Steve Jobs -->
+    @error("quantity")
+        <div class="alert alert-danger">{{ $message }}</div>
+    @enderror
+
     <h1>Products</h1>
 
     @if (! empty($lastSearch))

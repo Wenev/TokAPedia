@@ -20,15 +20,15 @@
             @foreach ($carts as $cart)
                 <tr>
                     <td>{{ $cart->product->name }}</td>
-                    <td>Rp {{ number_format($cart->product->price, 0, ",", ".") }}</td>
+                    <td><x-price :amount="$cart->product->price" /></td>
                     <td>{{ $cart->quantity }}</td>
-                    <td>Rp {{ number_format($cart->product->price * $cart->quantity, 0, ",", ".") }}</td>
+                    <td><x-price :amount="$cart->subtotal" /></td>
                 </tr>
             @endforeach
         </tbody>
     </table>
 
-    <p>Total: Rp {{ number_format($total, 0, ",", ".") }}</p>
+    <p>Total: <x-price :amount="$total" /></p>
 
     <form method="POST" action="{{ route("checkout.process") }}">
         @csrf

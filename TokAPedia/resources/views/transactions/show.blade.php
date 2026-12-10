@@ -26,15 +26,15 @@
             @foreach ($transaction->details as $detail)
                 <tr>
                     <td>{{ $detail->product_name }}</td>
-                    <td>Rp {{ number_format($detail->price, 0, ",", ".") }}</td>
+                    <td><x-price :amount="$detail->price" /></td>
                     <td>{{ $detail->quantity }}</td>
-                    <td>Rp {{ number_format($detail->price * $detail->quantity, 0, ",", ".") }}</td>
+                    <td><x-price :amount="$detail->price * $detail->quantity" /></td>
                 </tr>
             @endforeach
         </tbody>
     </table>
 
-    <p>Total: Rp {{ number_format($transaction->total_price, 0, ",", ".") }}</p>
+    <p>Total: <x-price :amount="$transaction->total_price" /></p>
     <a class="btn btn-primary" href="{{ route("transactions.index") }}">View History</a>
     <a class="btn btn-secondary" href="{{ route("home") }}">Back to Home</a>
 </div>

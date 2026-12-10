@@ -8,9 +8,12 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
+    private const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+
     /**
      * Display a listing of the resource.
      */
@@ -122,23 +125,23 @@ class ProductController extends Controller
         $stock = $request->input("stock");
 
         if ($name === "") {
-            $errors["name"] = "The name is required.";
+            $errors["name"] = "The name field is required.";
         } elseif (strlen($name) > 255) {
             $errors["name"] = "The name must not exceed 255 characters.";
         }
 
         if ($description === "") {
-            $errors["description"] = "The description is required.";
+            $errors["description"] = "The description field is required.";
         }
 
         if ($price === null || $price === "") {
-            $errors["price"] = "The price is required.";
+            $errors["price"] = "The price field is required.";
         } elseif (! ctype_digit((string) $price) || (int) $price < 1) {
             $errors["price"] = "The price must be a whole number of at least 1.";
         }
 
         if ($stock === null || $stock === "") {
-            $errors["stock"] = "The stock is required.";
+            $errors["stock"] = "The stock field is required.";
         } elseif (! ctype_digit((string) $stock)) {
             $errors["stock"] = "The stock must be a whole number of 0 or more.";
         }
@@ -149,15 +152,14 @@ class ProductController extends Controller
 
         if ($request->hasFile("image")) {
             $image = $request->file("image");
-            $extension = strtolower($image->getClientOriginalExtension());
 
-            if (! $image->isValid() || ! in_array($extension, ["jpg", "jpeg", "png", "gif", "webp", "svg"])) {
-                $errors["image"] = "The image must be a jpg, png, gif, webp or svg file.";
-            } elseif ($image->getSize() > 2097152) {
+            if (! $image->isValid() || ! in_array($image->extension(), ["jpg", "jpeg", "png", "gif", "webp"])) {
+                $errors["image"] = "The image must be a jpg, png, gif or webp file.";
+            } elseif ($image->getSize() > self::MAX_IMAGE_BYTES) {
                 $errors["image"] = "The image must not be larger than 2 MB.";
             }
         } elseif ($imageRequired) {
-            $errors["image"] = "The image is required.";
+            $errors["image"] = "The image field is required.";
         }
 
         return $errors;
@@ -166,7 +168,7 @@ class ProductController extends Controller
     private function deleteImage(Product $product): void
     {
         if (str_starts_with($product->image, "storage/")) {
-            Storage::disk("public")->delete(substr($product->image, 8));
+            Storage::disk("public")->delete(Str::after($product->image, "storage/"));
         }
     }
 }

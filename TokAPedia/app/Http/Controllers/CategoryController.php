@@ -35,7 +35,7 @@ class CategoryController extends Controller
         $name = trim((string) $request->input("name"));
 
         if ($name === "") {
-            return back()->withErrors(["name" => "The category name is required."])->withInput();
+            return back()->withErrors(["name" => "The category name field is required."])->withInput();
         }
         if (strlen($name) > 255) {
             return back()->withErrors(["name" => "The category name must not exceed 255 characters."])->withInput();
@@ -73,7 +73,7 @@ class CategoryController extends Controller
         $name = trim((string) $request->input("name"));
 
         if ($name === "") {
-            return back()->withErrors(["name_{$category->id}" => "The category name is required."])->withInput();
+            return back()->withErrors(["name_{$category->id}" => "The category name field is required."])->withInput();
         }
         if (strlen($name) > 255) {
             return back()->withErrors(["name_{$category->id}" => "The category name must not exceed 255 characters."])->withInput();

@@ -28,7 +28,7 @@
                     <td><img class="img-thumbnail" src="{{ asset($product->image) }}" alt="{{ $product->name }}" width="80"></td>
                     <td>{{ $product->name }}</td>
                     <td>{{ $product->category->name }}</td>
-                    <td>Rp {{ number_format($product->price, 0, ",", ".") }}</td>
+                    <td><x-price :amount="$product->price" /></td>
                     <td>{{ $product->stock }}</td>
                     <td>
                         <a class="btn btn-secondary" href="{{ route("admin.products.edit", $product) }}">Update</a>
