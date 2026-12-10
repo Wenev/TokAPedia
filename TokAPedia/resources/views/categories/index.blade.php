@@ -11,7 +11,7 @@
         <div class="col-md-4">
             <form class="input-group mb-3" method="POST" action="{{ route("admin.categories.store") }}">
                 @csrf
-                <input class="form-control" type="text" name="name" value="{{ old("name") }}" placeholder="New category name">
+                <input class="form-control" type="text" name="name" value="{{ $errors->has("name") ? old("name") : "" }}" placeholder="New category name">
                 <button type="submit" class="btn btn-primary">Save</button>
             </form>
             @error("name")
