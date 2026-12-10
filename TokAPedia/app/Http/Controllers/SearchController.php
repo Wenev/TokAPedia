@@ -27,7 +27,7 @@ class SearchController extends Controller
         $request->session()->put("last_search", $q);
 
         $products = Product::with("category")
-            ->where("name", "like", "%{$q}%")
+            ->where("name", "like", "%".addcslashes($q, "%_\\")."%")
             ->orderBy("name")
             ->paginate(12)
             ->withQueryString();
