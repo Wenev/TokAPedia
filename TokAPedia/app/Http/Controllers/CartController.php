@@ -55,10 +55,10 @@ class CartController extends Controller
         $quantity = filter_var($request->input("quantity"), FILTER_VALIDATE_INT);
 
         if ($quantity === false || $quantity < 1) {
-            return back()->withErrors(["quantity_{$cart->id}" => "The quantity must be a whole number of at least 1."]);
+            return back()->withErrors(["quantity_{$cart->id}" => "The quantity must be a whole number of at least 1."])->withInput();
         }
         if ($quantity > $cart->product->stock) {
-            return back()->withErrors(["quantity_{$cart->id}" => "The quantity must not exceed the stock ({$cart->product->stock})."]);
+            return back()->withErrors(["quantity_{$cart->id}" => "The quantity must not exceed the stock ({$cart->product->stock})."])->withInput();
         }
 
         $cart->update(["quantity" => $quantity]);
