@@ -25,8 +25,10 @@
                         @csrf
                         <input type="hidden" name="product_id" value="{{ $product->id }}">
                         <label class="form-label" for="quantity">Quantity</label>
-                        <input class="form-control mb-3" type="number" id="quantity" name="quantity" value="{{ old("quantity", 1) }}">
-                        <button type="submit" class="btn btn-primary">Add to Cart</button>
+                        <div class="input-group">
+                            <input class="form-control" type="number" id="quantity" name="quantity" value="{{ old("quantity", 1) }}">
+                            <button type="submit" class="btn btn-primary">Add to Cart</button>
+                        </div>
                     </form>
                 @endif
             @endauth
