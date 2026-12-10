@@ -18,7 +18,7 @@ class SearchController extends Controller
             return view("search", ["products" => null, "q" => ""]);
         }
 
-        $q = trim((string) $request->query("q"));
+        $q = (string) $request->query("q");
 
         if ($q === "") {
             return back()->withErrors(["q" => "Please enter a product name to search."]);

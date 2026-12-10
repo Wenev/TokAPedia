@@ -28,13 +28,10 @@ class CheckoutController extends Controller
 
     public function process(Request $request): RedirectResponse
     {
-        $address = trim((string) $request->input("shipping_address"));
+        $address = (string) $request->input("shipping_address");
 
         if ($address === "") {
             return back()->withErrors(["shipping_address" => "The shipping address field is required."])->withInput();
-        }
-        if (strlen($address) > 65535) {
-            return back()->withErrors(["shipping_address" => "The shipping address must not exceed 65535 characters."])->withInput();
         }
 
         return DB::transaction(function () use ($request, $address): RedirectResponse {

@@ -47,8 +47,8 @@ class ProductController extends Controller
 
         Product::create([
             "category_id" => $request->input("category_id"),
-            "name" => trim($request->input("name")),
-            "description" => trim($request->input("description")),
+            "name" => $request->input("name"),
+            "description" => $request->input("description"),
             "price" => (int) $request->input("price"),
             "stock" => (int) $request->input("stock"),
             "image" => $path,
@@ -89,8 +89,8 @@ class ProductController extends Controller
 
         $data = [
             "category_id" => $request->input("category_id"),
-            "name" => trim($request->input("name")),
-            "description" => trim($request->input("description")),
+            "name" => $request->input("name"),
+            "description" => $request->input("description"),
             "price" => (int) $request->input("price"),
             "stock" => (int) $request->input("stock"),
         ];
@@ -119,37 +119,29 @@ class ProductController extends Controller
     private function checkInput(Request $request, bool $imageRequired): array
     {
         $errors = [];
-        $name = trim((string) $request->input("name"));
-        $description = trim((string) $request->input("description"));
+        $name = (string) $request->input("name");
+        $description = (string) $request->input("description");
         $price = $request->input("price");
         $stock = $request->input("stock");
 
         if ($name === "") {
             $errors["name"] = "The name field is required.";
-        } elseif (strlen($name) > 255) {
-            $errors["name"] = "The name must not exceed 255 characters.";
         }
 
         if ($description === "") {
             $errors["description"] = "The description field is required.";
-        } elseif (strlen($description) > 65535) {
-            $errors["description"] = "The description must not exceed 65535 characters.";
         }
 
         if ($price === null || $price === "") {
             $errors["price"] = "The price field is required.";
         } elseif (! ctype_digit((string) $price) || (int) $price < 1) {
             $errors["price"] = "The price must be a whole number of at least 1.";
-        } elseif (strlen($price) > 9) {
-            $errors["price"] = "The price must not exceed 999999999.";
         }
 
         if ($stock === null || $stock === "") {
             $errors["stock"] = "The stock field is required.";
         } elseif (! ctype_digit((string) $stock)) {
             $errors["stock"] = "The stock must be a whole number of 0 or more.";
-        } elseif (strlen($stock) > 9) {
-            $errors["stock"] = "The stock must not exceed 999999999.";
         }
 
         $categoryId = (string) $request->input("category_id");
@@ -161,9 +153,7 @@ class ProductController extends Controller
         if ($request->hasFile("image")) {
             $image = $request->file("image");
 
-            if (is_array($image)) {
-                $errors["image"] = "The image must be a single file.";
-            } elseif (! $image->isValid() || ! in_array($image->extension(), ["jpg", "jpeg", "png", "gif", "webp"])) {
+            if (! $image->isValid() || ! in_array($image->extension(), ["jpg", "jpeg", "png", "gif", "webp"])) {
                 $errors["image"] = "The image must be a jpg, png, gif or webp file.";
             } elseif ($image->getSize() > self::MAX_IMAGE_BYTES) {
                 $errors["image"] = "The image must not be larger than 2 MB.";

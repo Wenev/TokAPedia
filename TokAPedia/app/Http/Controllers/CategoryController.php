@@ -32,13 +32,10 @@ class CategoryController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $name = trim((string) $request->input("name"));
+        $name = (string) $request->input("name");
 
         if ($name === "") {
             return back()->withErrors(["name" => "The category name field is required."])->withInput();
-        }
-        if (strlen($name) > 255) {
-            return back()->withErrors(["name" => "The category name must not exceed 255 characters."])->withInput();
         }
         if (Category::where("name", $name)->exists()) {
             return back()->withErrors(["name" => "The category name has already been taken."])->withInput();
@@ -70,13 +67,10 @@ class CategoryController extends Controller
      */
     public function update(Request $request, Category $category): RedirectResponse
     {
-        $name = trim((string) $request->input("name"));
+        $name = (string) $request->input("name");
 
         if ($name === "") {
             return back()->withErrors(["name_{$category->id}" => "The category name field is required."])->withInput();
-        }
-        if (strlen($name) > 255) {
-            return back()->withErrors(["name_{$category->id}" => "The category name must not exceed 255 characters."])->withInput();
         }
         if (Category::where("name", $name)->where("id", "!=", $category->id)->exists()) {
             return back()->withErrors(["name_{$category->id}" => "The category name has already been taken."])->withInput();

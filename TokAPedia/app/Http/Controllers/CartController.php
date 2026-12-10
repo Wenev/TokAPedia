@@ -21,7 +21,7 @@ class CartController extends Controller
     {
         $product = Product::findOrFail($request->input("product_id"));
 
-        $input = trim((string) $request->input("quantity"));
+        $input = (string) $request->input("quantity");
         $quantity = $input === "" ? 1 : filter_var($input, FILTER_VALIDATE_INT);
 
         if ($quantity === false || $quantity < 1) {
