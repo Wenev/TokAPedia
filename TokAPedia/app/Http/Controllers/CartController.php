@@ -14,7 +14,7 @@ class CartController extends Controller
     {
         $carts = $request->user()->carts()->with("product")->get();
 
-        return view("cart.index", ["carts" => $carts]);
+        return view("cart.index", ["carts" => $carts, "total" => $carts->sum("subtotal")]);
     }
 
     public function store(Request $request): RedirectResponse

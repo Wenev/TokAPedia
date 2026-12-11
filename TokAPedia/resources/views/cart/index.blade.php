@@ -49,7 +49,7 @@
             </tbody>
         </table>
 
-        <p>Total: <x-price :amount='$carts->sum("subtotal")' /></p>
+        <p>Total: <x-price :amount="$total" /></p>
         <a class="btn btn-primary" href="{{ route("checkout.show") }}">Checkout</a>
     @endif
 </div>
