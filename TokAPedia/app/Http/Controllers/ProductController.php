@@ -121,8 +121,8 @@ class ProductController extends Controller
         $errors = [];
         $name = (string) $request->input("name");
         $description = (string) $request->input("description");
-        $price = $request->input("price");
-        $stock = $request->input("stock");
+        $price = (string) $request->input("price");
+        $stock = (string) $request->input("stock");
 
         if ($name === "") {
             $errors["name"] = "The name field is required.";
@@ -132,15 +132,15 @@ class ProductController extends Controller
             $errors["description"] = "The description field is required.";
         }
 
-        if ($price === null || $price === "") {
+        if ($price === "") {
             $errors["price"] = "The price field is required.";
-        } elseif (! ctype_digit((string) $price) || (int) $price < 1) {
+        } elseif (! ctype_digit($price) || (int) $price < 1) {
             $errors["price"] = "The price must be a whole number of at least 1.";
         }
 
-        if ($stock === null || $stock === "") {
+        if ($stock === "") {
             $errors["stock"] = "The stock field is required.";
-        } elseif (! ctype_digit((string) $stock)) {
+        } elseif (! ctype_digit($stock)) {
             $errors["stock"] = "The stock must be a whole number of 0 or more.";
         }
 
