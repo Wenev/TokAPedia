@@ -15,7 +15,7 @@
     @endif
 
     <form class="input-group mb-3" method="GET" action="{{ route("search") }}">
-        <input class="form-control" type="text" name="q" value="{{ old("q") }}" placeholder="Search product name...">
+        <input class="form-control" type="text" name="q" placeholder="Search product name...">
         <button type="submit" class="btn btn-primary">Search</button>
     </form>
     @error("q")
